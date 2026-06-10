@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FCBGA 設計自動化材料推薦</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="workspace">
+      <aside class="input-panel" aria-label="客戶輸入條件">
+        <div class="brand">
+          <span class="mark">PTI</span>
+          <div>
+            <h1>FCBGA 材料推薦</h1>
+            <p>輸入已知條件即可產生低風險、平衡、高性能三種版本。</p>
+          </div>
+        </div>
+
+        <form id="designForm">
+          <fieldset>
+            <legend>封裝與晶片尺寸</legend>
+            <div class="grid two">
+              <label>PKG X (mm)<input id="pkgX" type="number" min="0" step="0.1" placeholder="例如 55"></label>
+              <label>PKG Y (mm)<input id="pkgY" type="number" min="0" step="0.1" placeholder="例如 55"></label>
+              <label>Die X (mm)<input id="dieX" type="number" min="0" step="0.1" placeholder="例如 15"></label>
+              <label>Die Y (mm)<input id="dieY" type="number" min="0" step="0.1" placeholder="例如 15"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>散熱與機構</legend>
+            <div class="grid">
+              <label>Heat sink 需求
+                <select id="heatSink">
+                  <option value="unknown">未提供</option>
+                  <option value="none">無</option>
+                  <option value="full">Full lid / Hat</option>
+                  <option value="semi">Semi-lid</option>
+                  <option value="ring">Stiffener / Smart ring</option>
+                </select>
+              </label>
+              <label>TIM 導熱需求 (W/m-K)<input id="thermalK" type="number" min="0" step="0.1" placeholder="例如 3.8"></label>
+              <label class="check"><input id="grounding" type="checkbox"> Adhesive 需接地</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>基板條件</legend>
+            <div class="grid two">
+              <label>基板層數<input id="layers" type="number" min="0" step="1" placeholder="例如 8"></label>
+              <label>可靠度重點
+                <select id="reliability">
+                  <option value="standard">標準 / 未提供</option>
+                  <option value="automotive">車規 / 高可靠度</option>
+                  <option value="drop">Drop performance</option>
+                  <option value="obtct">High OBTCT</option>
+                  <option value="warpage">Warpage control</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit">產生推薦</button>
+            <button type="button" id="sampleBtn">填入範例</button>
+            <button type="button" id="clearBtn" aria-label="清除">清除</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="result-panel" aria-live="polite">
+        <div class="toolbar">
+          <div>
+            <h2>推薦結果</h2>
+            <p id="caseSummary">尚未輸入條件。未提供的欄位會用保守預設處理。</p>
+          </div>
+          <button type="button" id="printBtn" title="列印或另存 PDF">列印</button>
+        </div>
+
+        <div id="missingBox" class="notice"></div>
+        <div id="versions" class="versions"></div>
+
+        <section class="reference">
+          <h2>資料來源摘要</h2>
+          <div class="reference-grid">
+            <div>
+              <h3>選料規則</h3>
+              <p>來自設計自動化簡報：Underfill、TIM、Adhesive、Heat Sink、SBT Core/ABF/PP/SR、Solder Ball 選用規則。</p>
+            </div>
+            <div>
+              <h3>PTI 經驗</h3>
+              <p>來自 Data base.xlsx 的 147 筆有效案例與簡報中的案例統計，用案例數標示 Strong / Medium / Limited。</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
